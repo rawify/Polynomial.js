@@ -1,7 +1,7 @@
 {
     "name": "polynomial",
     "title": "Polynomial.js",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "type": "commonjs",
     "description": "Parse and compute univariate polynomials over real, rational, complex, quaternion, or modular fields",
     "homepage": "https://github.com/rawify/Polynomial.js",

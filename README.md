@@ -94,7 +94,7 @@ Polynomial.setField('R');
 console.log(rational.add('1/3x').toString()); // 0.(6)x
 ```
 
-Division in `Zp` requires the divisor to have a multiplicative inverse. Use a prime modulus when all non-zero coefficients must be invertible.
+Division in `Zp` requires the divisor to have a multiplicative inverse. Use a prime modulus when all non-zero coefficients must be invertible. Arithmetic stays exact for every safe-integer modulus, such as `Z1000000007`, also where products exceed $2^{53}$.
 
 ### Custom Fields
 
@@ -139,7 +139,7 @@ const polynomial = new Polynomial('x^2+2x+1', field);
 - `addmul(left, right)` adds the product of two values.
 - `div(value)` returns the quotient of polynomial long division.
 - `mod(value)` returns the remainder of polynomial long division.
-- `gcd(value)` returns the monic greatest common divisor.
+- `gcd(value)` returns the monic greatest common divisor. Over the floating-point fields `R` and `C`, remainder coefficients below $10^{-10}$ relative to the dividend count as zero, so common factors survive rounding.
 - `lcm(value)` returns the monic least common multiple.
 - `isDivisibleBy(value)` reports whether polynomial division has zero remainder.
 - `factor()` returns the leading unit followed by monic irreducible factors with multiplicity.
@@ -340,7 +340,7 @@ The browser builds include all built-in coefficient implementations. No separate
 Use the global IIFE build directly:
 
 ```html
-<script src="https://unpkg.com/polynomial@2.0.0/dist/polynomial.min.js"></script>
+<script src="https://unpkg.com/polynomial@2.1.0/dist/polynomial.min.js"></script>
 <script>
   Polynomial.setField('C');
   console.log(new Polynomial('x-i').mul('x+i').toString());
@@ -350,7 +350,7 @@ Use the global IIFE build directly:
 Or import the standalone browser ES module:
 
 ```js
-import Polynomial from 'https://unpkg.com/polynomial@2.0.0/dist/polynomial.min.mjs';
+import Polynomial from 'https://unpkg.com/polynomial@2.1.0/dist/polynomial.min.mjs';
 ```
 
 AMD loaders receive the class as an anonymous module from `polynomial.min.js`.
@@ -363,7 +363,7 @@ CommonJS namespace aliases are available as `Polynomial.FieldName`, `Polynomial.
 
 ## Errors
 
-Malformed polynomial syntax throws `SyntaxError`. Invalid fields and exponents, division by zero, and non-invertible modular coefficients throw `RangeError` or `TypeError` as appropriate.
+Malformed polynomial syntax throws `SyntaxError`, including coefficients the field cannot read, such as `abc` over `R` or `2.5` over `Zp`. Invalid fields and exponents, division by zero, and non-invertible modular coefficients throw `RangeError` or `TypeError` as appropriate.
 
 ## Development
 
